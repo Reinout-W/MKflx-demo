@@ -1,0 +1,16 @@
+# Build prompts (intern, niet relevant voor publieke demo)
+PROMPT.md
+claude-code-prompt.txt
+reference.md
+
+# OS / editor rommel
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Lokale dev / preview config
+.claude/
+launch.json

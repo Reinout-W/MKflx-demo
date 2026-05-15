@@ -1,0 +1,3387 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MK Flex — NBBU-gecertificeerd uitzendbureau in de zorgsector. Persoonlijk, betrouwbaar en altijd met oog voor kwaliteit.">
+<meta name="theme-color" content="#F2EBDF">
+<title>MK Flex — Zeker in je zorg.</title>
+<link rel="icon" type="image/png" href="assets/mkflex_logo.png">
+<link rel="preload" as="image" href="assets/mkflex_logo.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --teal: #206A6A;
+    --teal-dark: #1A5C5C;
+    --teal-medium: #2A7B7B;
+    --green: #5EB88A;
+    --green-light: #8AC4B4;
+    --warm: #8B3A2A;
+    --bg-dark: #0A1A1A;
+    --bg-dark-2: #0F2626;
+    --bg-light: #F2EBDF;       /* warm cream — primary surface */
+    --bg-light-2: #FFFFFF;
+    --bg-cream-soft: #FBF7EF;
+    --line-light: #E5DFD2;
+    --text-light: #FFFFFF;
+    --text-light-muted: rgba(255, 255, 255, 0.62);
+    --text-light-dim: rgba(255, 255, 255, 0.42);
+    --text-dark: #142424;
+    --text-dark-muted: #5C6B6B;
+    --gradient-primary: linear-gradient(135deg, #206A6A 0%, #5EB88A 100%);
+    --gradient-vertical: linear-gradient(180deg, #206A6A 0%, #5EB88A 100%);
+    --shadow-soft: 0 1px 2px rgba(20,36,36,0.04), 0 8px 24px rgba(20,36,36,0.05);
+    --shadow-lifted: 0 2px 4px rgba(20,36,36,0.05), 0 20px 60px rgba(20,36,36,0.08);
+    --easing: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.7;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--teal); color: #fff; }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  /* ============================================================
+     LAYOUT PRIMITIVES
+     ============================================================ */
+  section {
+    position: relative;
+    padding: clamp(80px, 12vw, 160px) clamp(20px, 5vw, 80px);
+    overflow: hidden;
+  }
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============================================================
+     TYPOGRAPHY
+     ============================================================ */
+  h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    margin-bottom: 24px;
+  }
+  h3 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+  p { color: inherit; }
+
+  .label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--teal);
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+  .label.on-dark { color: var(--green-light); }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .lead {
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--text-light-muted);
+    max-width: 56ch;
+    margin-bottom: 40px;
+  }
+  section.light .lead { color: var(--text-dark-muted); }
+
+  /* ============================================================
+     LIGHT vs DARK SECTION VARIANTS
+     ============================================================ */
+  section.light {
+    background: var(--bg-light);
+    color: var(--text-dark);
+  }
+  section.light h2,
+  section.light h3 { color: var(--text-dark); }
+
+  section.dark {
+    background: var(--bg-dark-2);
+    color: var(--text-light);
+  }
+  section.darker {
+    background: var(--bg-dark);
+    color: var(--text-light);
+  }
+
+  /* ============================================================
+     PARALLAX ORBS
+     ============================================================ */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    pointer-events: none;
+    will-change: transform;
+    z-index: 1;
+  }
+  .orb.teal { background: radial-gradient(circle, rgba(32,106,106,0.9) 0%, rgba(32,106,106,0) 70%); }
+  .orb.green { background: radial-gradient(circle, rgba(94,184,138,0.7) 0%, rgba(94,184,138,0) 70%); }
+
+  /* ============================================================
+     NAVBAR
+     ============================================================ */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 18px clamp(20px, 5vw, 80px);
+    transition: background 0.4s var(--easing), box-shadow 0.4s var(--easing), padding 0.4s var(--easing);
+  }
+  .nav.scrolled {
+    background: rgba(242, 235, 223, 0.78);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 1px 0 rgba(20,36,36,0.04), 0 4px 24px rgba(20,36,36,0.06);
+    padding: 14px clamp(20px, 5vw, 80px);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-size: 1.0625rem;
+    color: var(--text-dark);
+  }
+  .nav-brand img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-dark-muted);
+    transition: color 0.2s var(--easing);
+  }
+  .nav-links a:hover { color: var(--text-dark); }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--teal);
+    border: 1px solid var(--teal);
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #fff;
+    transition: background 0.2s var(--easing), border-color 0.2s var(--easing), transform 0.2s var(--easing);
+  }
+  .nav-cta:hover {
+    background: var(--teal-dark);
+    border-color: var(--teal-dark);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+  }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero {
+    min-height: 100vh;
+    padding-top: clamp(120px, 18vh, 180px);
+    padding-bottom: clamp(80px, 12vh, 140px);
+    background: var(--bg-light);
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 18% 8%, rgba(94,184,138,0.20) 0%, transparent 55%),
+      radial-gradient(ellipse at 100% 100%, rgba(32,106,106,0.10) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-text { max-width: 620px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 14px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(32,106,106,0.18);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 28px;
+    box-shadow: 0 1px 2px rgba(20,36,36,0.04);
+  }
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 0 rgba(94,184,138,0.7);
+    animation: pulse 2s var(--easing) infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(94,184,138,0.7); }
+    70%  { box-shadow: 0 0 0 12px rgba(94,184,138,0); }
+    100% { box-shadow: 0 0 0 0 rgba(94,184,138,0); }
+  }
+
+  .hero h1 { margin-bottom: 24px; }
+  .hero-subtitle {
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--text-dark-muted);
+    margin-bottom: 40px;
+    max-width: 54ch;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    transition: transform 0.2s var(--easing), background 0.2s var(--easing), border-color 0.2s var(--easing), box-shadow 0.3s var(--easing);
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--gradient-primary);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(32,106,106,0.35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(32,106,106,0.45);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--teal);
+    border-color: rgba(32,106,106,0.32);
+  }
+  .btn-outline:hover {
+    background: rgba(32,106,106,0.06);
+    border-color: var(--teal);
+    transform: translateY(-2px);
+  }
+  .btn-arrow {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s var(--easing);
+  }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  /* 3D logo canvas wrapper */
+  .logo-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .logo-stage::after {
+    content: "";
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: 6%;
+    height: 30px;
+    background: radial-gradient(ellipse, rgba(20,36,36,0.16) 0%, transparent 70%);
+    filter: blur(14px);
+    z-index: 0;
+  }
+  #logo-canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+  .logo-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+  }
+  .logo-fallback img {
+    width: 78%;
+    height: auto;
+    transform-style: preserve-3d;
+    will-change: transform;
+    filter: drop-shadow(0 24px 60px rgba(0,0,0,0.4));
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--text-dark-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 3;
+  }
+  .scroll-indicator-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(180deg, rgba(32,106,106,0.4) 0%, rgba(32,106,106,0) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-indicator-line::after {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: 0;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(180deg, transparent 0%, var(--teal) 50%, transparent 100%);
+    animation: scroll-line 2.4s var(--easing) infinite;
+  }
+  @keyframes scroll-line {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(80px); }
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      text-align: center;
+    }
+    .hero-text { margin: 0 auto; }
+    .hero-buttons { justify-content: center; }
+    .badge { margin-left: auto; margin-right: auto; }
+    .logo-stage { max-width: 360px; }
+    .scroll-indicator { display: none; }
+  }
+
+  /* ============================================================
+     TRUST BAR
+     ============================================================ */
+  .trustbar {
+    background: var(--bg-light);
+    padding: 28px clamp(20px, 5vw, 80px);
+    border-top: 1px solid var(--line-light);
+    border-bottom: 1px solid var(--line-light);
+  }
+  .trustbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(20px, 3.5vw, 48px);
+    flex-wrap: wrap;
+  }
+  .trustbar-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--text-dark-muted);
+    flex-shrink: 0;
+  }
+  .trustbar-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+  }
+  .trustbar-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(32,106,106,0.14), rgba(94,184,138,0.14));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal);
+    flex-shrink: 0;
+  }
+  @media (max-width: 720px) {
+    .trustbar-inner { gap: 14px 22px; }
+    .trustbar-label {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .trustbar-item { font-size: 0.8125rem; }
+  }
+
+  /* ============================================================
+     STATS STRIP
+     ============================================================ */
+  .stats {
+    background: var(--bg-light);
+    padding: clamp(60px, 8vw, 100px) clamp(20px, 5vw, 80px);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(24px, 3vw, 48px);
+  }
+  .stat {
+    text-align: left;
+  }
+  .stat-value {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: baseline;
+  }
+  .stat-suffix {
+    font-size: 0.55em;
+    margin-left: 2px;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-dark-muted);
+    line-height: 1.4;
+  }
+  @media (max-width: 760px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ============================================================
+     MARQUEE
+     ============================================================ */
+  .marquee {
+    background: var(--bg-light);
+    padding: 36px 0;
+    border-top: 1px solid var(--line-light);
+    border-bottom: 1px solid var(--line-light);
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee::before,
+  .marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .marquee::before { left: 0; background: linear-gradient(90deg, var(--bg-light) 0%, transparent 100%); }
+  .marquee::after  { right: 0; background: linear-gradient(270deg, var(--bg-light) 0%, transparent 100%); }
+  .marquee-track {
+    display: flex;
+    gap: 56px;
+    animation: marquee 50s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--text-dark-muted);
+    letter-spacing: -0.005em;
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    white-space: nowrap;
+  }
+  .marquee-item::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    opacity: 0.6;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ============================================================
+     BANNER (Zutphen — full-bleed autoplay video)
+     ============================================================ */
+  .banner {
+    position: relative;
+    padding: 0;
+    width: 100%;
+    height: clamp(380px, 60vh, 600px);
+    background-color: #2A4444;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .banner-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  /* Gradient overlay for text legibility (always-on) */
+  .banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15,38,38,0.10) 0%, transparent 35%, rgba(15,38,38,0.62) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .banner-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 clamp(20px, 5vw, 80px) clamp(48px, 7vw, 88px);
+    color: #fff;
+  }
+  .banner-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--green-light);
+    margin-bottom: 16px;
+  }
+  .banner-title {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    max-width: 22ch;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.35);
+  }
+
+  /* ============================================================
+     SECTION HEADER (label + title + lead)
+     ============================================================ */
+  .section-header {
+    max-width: 760px;
+    margin-bottom: clamp(48px, 6vw, 80px);
+  }
+  .section-header.center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  /* ============================================================
+     SERVICES
+     ============================================================ */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .service-card {
+    position: relative;
+    padding: 40px 32px 36px;
+    background: #fff;
+    border: 1px solid var(--line-light);
+    border-radius: 20px;
+    transition: transform 0.4s var(--easing), box-shadow 0.4s var(--easing), border-color 0.4s var(--easing);
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.5s var(--easing);
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lifted);
+    border-color: transparent;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 28px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(32,106,106,0.10), rgba(94,184,138,0.10));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal);
+  }
+  .service-card h3 { margin-bottom: 12px; }
+  .service-card p {
+    color: var(--text-dark-muted);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 900px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============================================================
+     SPECIALTIES (dark)
+     ============================================================ */
+  .specialties-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .specialty-card {
+    position: relative;
+    padding: 32px 28px;
+    background: var(--bg-light-2);
+    border: 1px solid var(--line-light);
+    border-radius: 18px;
+    transition: transform 0.4s var(--easing), box-shadow 0.4s var(--easing), border-color 0.4s var(--easing);
+    overflow: hidden;
+  }
+  .specialty-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.5s var(--easing);
+  }
+  .specialty-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lifted);
+    border-color: transparent;
+  }
+  .specialty-card:hover::before { transform: scaleX(1); }
+  .specialty-card h3 {
+    color: var(--text-dark);
+    font-size: 1.1875rem;
+    margin-bottom: 10px;
+  }
+  .specialty-card p {
+    color: var(--text-dark-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .specialty-num {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .specialties-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .specialties-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============================================================
+     TIMELINE
+     ============================================================ */
+  .timeline {
+    position: relative;
+    max-width: 880px;
+    margin: 0 auto;
+    padding-left: 0;
+  }
+  .timeline-line {
+    position: absolute;
+    left: 31px;
+    top: 24px;
+    bottom: 24px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--teal) 0%, var(--green) 100%);
+    border-radius: 2px;
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform 1.4s var(--easing);
+  }
+  .timeline.in-view .timeline-line { transform: scaleY(1); }
+
+  .timeline-step {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 28px;
+    padding: 16px 0 56px;
+    align-items: flex-start;
+  }
+  .timeline-step:last-child { padding-bottom: 0; }
+
+  .timeline-num {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: -0.01em;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 4px 16px rgba(32,106,106,0.12);
+  }
+  .timeline-content h3 {
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    margin-top: 16px;
+  }
+  .timeline-content p {
+    color: var(--text-dark-muted);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    max-width: 64ch;
+  }
+
+  /* ============================================================
+     LIVE AI MATCH DEMO
+     ============================================================ */
+  .demo-card {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--bg-light-2);
+    border: 1px solid var(--line-light);
+    border-radius: 22px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow-soft);
+  }
+  .demo-card textarea {
+    width: 100%;
+    padding: 18px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.55;
+    border: 1px solid var(--line-light);
+    border-radius: 14px;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    resize: vertical;
+    min-height: 96px;
+    transition: border-color 0.2s var(--easing), box-shadow 0.2s var(--easing);
+  }
+  .demo-card textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 4px rgba(32,106,106,0.10);
+  }
+  .demo-card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .demo-hint {
+    font-size: 0.8125rem;
+    color: var(--text-dark-muted);
+  }
+  .demo-status {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 28px auto 0;
+    max-width: 760px;
+    padding: 14px 20px;
+    background: rgba(32,106,106,0.06);
+    border: 1px solid rgba(32,106,106,0.16);
+    border-radius: 14px;
+    font-size: 0.9375rem;
+    color: var(--text-dark);
+  }
+  .demo-pulse {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 0 rgba(94,184,138,0.7);
+    animation: pulse 1.6s var(--easing) infinite;
+  }
+  .demo-results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 32px;
+  }
+  .demo-candidate {
+    background: var(--bg-light-2);
+    border: 1px solid var(--line-light);
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s var(--easing), transform 0.6s var(--easing);
+  }
+  .demo-candidate.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .demo-candidate-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .demo-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .demo-candidate-meta { flex: 1; min-width: 0; }
+  .demo-name {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--text-dark);
+    letter-spacing: -0.005em;
+    line-height: 1.2;
+  }
+  .demo-spec {
+    font-size: 0.8125rem;
+    color: var(--text-dark-muted);
+    margin-top: 2px;
+  }
+  .demo-score {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--gradient-primary);
+    padding: 5px 11px;
+    border-radius: 999px;
+    letter-spacing: -0.005em;
+  }
+  .demo-reasoning {
+    list-style: none;
+    font-size: 0.875rem;
+    color: var(--text-dark-muted);
+    padding: 0;
+  }
+  .demo-reasoning li {
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .demo-reasoning li:last-child { margin-bottom: 0; }
+  .demo-reasoning li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-weight: 600;
+  }
+  @media (max-width: 900px) {
+    .demo-results { grid-template-columns: 1fr; }
+  }
+
+  /* ============================================================
+     CO-BRANDING — MKFLEX × VELDWORKS
+     ============================================================ */
+  .cobrand {
+    background: var(--bg-light);
+    padding: clamp(96px, 12vw, 160px) clamp(20px, 5vw, 80px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cobrand-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(94,184,138,0.18), transparent 60%),
+      radial-gradient(ellipse 40% 35% at 30% 30%, rgba(32,106,106,0.10), transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .cobrand .container { position: relative; z-index: 1; }
+  .cobrand-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(36px, 6vw, 88px);
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .cobrand-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .cobrand-logo {
+    width: clamp(78px, 9vw, 112px);
+    height: clamp(78px, 9vw, 112px);
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(20,36,36,0.10));
+  }
+  .cobrand-vw {
+    position: relative;
+    width: clamp(78px, 9vw, 112px);
+    height: clamp(78px, 9vw, 112px);
+    border-radius: 22%;
+    background: linear-gradient(135deg, #1A2424 0%, #0A1414 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(20,36,36,0.18), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .cobrand-vw-letters {
+    font-size: clamp(1.75rem, 2.4vw, 2.4rem);
+    font-weight: 800;
+    color: #F8F7F4;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .cobrand-vw-dot {
+    position: absolute;
+    bottom: 18%;
+    right: 18%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #8B3A2A;
+    box-shadow: 0 0 0 3px rgba(139,58,42,0.18);
+  }
+  .cobrand-name {
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-dark);
+  }
+  .cobrand-x {
+    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+    font-weight: 200;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
+  }
+  .cobrand-tag {
+    margin-top: clamp(40px, 5vw, 64px);
+    font-size: clamp(0.9375rem, 1.1vw, 1rem);
+    color: var(--text-dark-muted);
+    line-height: 1.7;
+    max-width: 60ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cobrand-tag span {
+    display: inline-block;
+    margin-top: 8px;
+    font-style: italic;
+    color: var(--text-dark);
+    opacity: 0.72;
+  }
+  @media (max-width: 600px) {
+    .cobrand-card { flex-direction: column; gap: 24px; }
+    .cobrand-x { margin-bottom: 0; }
+  }
+
+  /* ============================================================
+     EMPLOYEE OF THE MONTH (slim band before footer)
+     ============================================================ */
+  .employee-band {
+    background: var(--bg-light);
+    padding: clamp(48px, 7vw, 80px) clamp(20px, 5vw, 80px);
+  }
+  .employee-card {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 28px 36px 28px 28px;
+    background: var(--bg-light-2);
+    border: 1px solid var(--line-light);
+    border-radius: 22px;
+    box-shadow: var(--shadow-soft);
+  }
+  .employee-photo-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .employee-photo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--bg-light-2);
+    box-shadow: 0 4px 16px rgba(20,36,36,0.10);
+    background: linear-gradient(135deg, rgba(32,106,106,0.18), rgba(94,184,138,0.18));
+  }
+  .employee-photo-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--teal-dark);
+    letter-spacing: -0.02em;
+  }
+  .employee-crown {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-12deg);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.18));
+    pointer-events: none;
+  }
+  .employee-meta { flex: 1; min-width: 0; }
+  .employee-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .employee-name {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .employee-quote {
+    font-size: 0.9375rem;
+    color: var(--text-dark-muted);
+    line-height: 1.55;
+    font-style: italic;
+  }
+  @media (max-width: 600px) {
+    .employee-card {
+      flex-direction: column;
+      text-align: center;
+      padding: 32px 24px 28px;
+      gap: 20px;
+    }
+  }
+
+  /* ============================================================
+     TESTIMONIALS
+     ============================================================ */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(28px, 3vw, 48px);
+  }
+  .testimonial {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 0 8px;
+  }
+  .testimonial-quote {
+    font-style: italic;
+    color: var(--teal-dark);
+    font-size: clamp(1rem, 1.2vw, 1.0625rem);
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    margin-bottom: 28px;
+    flex: 1;
+  }
+  .testimonial-person {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .testimonial-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--bg-light-2);
+    box-shadow: 0 2px 10px rgba(20,36,36,0.10);
+    flex-shrink: 0;
+  }
+  .testimonial-meta {
+    text-align: left;
+  }
+  .testimonial-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: -0.005em;
+    line-height: 1.25;
+  }
+  .testimonial-role {
+    font-size: 0.8125rem;
+    color: var(--text-dark-muted);
+    margin-top: 2px;
+  }
+  @media (max-width: 900px) {
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+      gap: 56px;
+    }
+    .testimonial-quote {
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  /* ============================================================
+     AI VISION
+     ============================================================ */
+  .ai-section { padding-bottom: clamp(100px, 14vw, 180px); }
+
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: clamp(48px, 6vw, 72px);
+  }
+  .ai-card {
+    position: relative;
+    padding: 36px 30px 32px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.4s var(--easing), border-color 0.4s var(--easing);
+  }
+  .ai-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.5s var(--easing);
+  }
+  .ai-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(94,184,138,0.32);
+  }
+  .ai-card:hover::before { transform: scaleX(1); }
+  .ai-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 24px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(32,106,106,0.22), rgba(94,184,138,0.12));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+  }
+  .ai-card h3 {
+    color: #fff;
+    margin-bottom: 10px;
+    font-size: 1.1875rem;
+  }
+  .ai-card p {
+    color: var(--text-light-muted);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+  .ai-closing {
+    margin-top: clamp(48px, 6vw, 72px);
+    text-align: center;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: #fff;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .ai-closing em {
+    font-style: normal;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @media (max-width: 900px) {
+    .ai-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============================================================
+     WHY MK FLEX
+     ============================================================ */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+  .why-quote-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+    position: relative;
+  }
+  .why-circle {
+    width: clamp(280px, 32vw, 380px);
+    height: clamp(280px, 32vw, 380px);
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 44px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 20px 60px rgba(32,106,106,0.22);
+    animation: float 6s ease-in-out infinite;
+    position: relative;
+  }
+  .why-circle::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid rgba(94,184,138,0.32);
+    opacity: 0.6;
+  }
+  .why-circle p {
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.45;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+
+  .why-list { list-style: none; }
+  .why-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-light);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+  .why-list li:last-child { border-bottom: none; }
+  .why-check {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    margin-top: 2px;
+  }
+  .why-check svg { width: 14px; height: 14px; }
+
+  @media (max-width: 900px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .why-quote-wrap { min-height: 320px; }
+  }
+
+  /* ============================================================
+     CTA / CONTACT FORM
+     ============================================================ */
+  .cta-section { text-align: center; }
+  .cta-section .section-header { margin-bottom: 48px; }
+
+  .contact-flow {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  /* Step 1: Role choice */
+  .contact-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .contact-choice-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 28px;
+    background: var(--bg-light-2);
+    border: 1px solid var(--line-light);
+    border-radius: 18px;
+    cursor: pointer;
+    transition: transform 0.3s var(--easing), box-shadow 0.3s var(--easing), border-color 0.3s var(--easing);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    font: inherit;
+    color: inherit;
+  }
+  .contact-choice-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.4s var(--easing);
+  }
+  .contact-choice-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lifted);
+    border-color: transparent;
+  }
+  .contact-choice-card:hover::before { transform: scaleX(1); }
+  .contact-choice-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(32,106,106,0.10), rgba(94,184,138,0.10));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal);
+    margin-bottom: 18px;
+  }
+  .contact-choice-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  .contact-choice-sub {
+    font-size: 0.875rem;
+    color: var(--text-dark-muted);
+  }
+  @media (max-width: 600px) {
+    .contact-choice { grid-template-columns: 1fr; }
+  }
+
+  /* Step 2: Form */
+  .contact-form {
+    background: var(--bg-light-2);
+    border: 1px solid var(--line-light);
+    border-radius: 22px;
+    padding: clamp(28px, 4vw, 40px);
+    box-shadow: var(--shadow-soft);
+  }
+  .contact-form-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px 6px 8px;
+    margin-bottom: 18px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-dark-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.2s var(--easing), background 0.2s var(--easing);
+  }
+  .contact-form-back:hover {
+    color: var(--text-dark);
+    background: rgba(20,36,36,0.04);
+  }
+  .contact-form h3 {
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .contact-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  .contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .contact-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .contact-field label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: -0.005em;
+  }
+  .contact-field label .req {
+    color: var(--warm);
+    margin-left: 2px;
+  }
+  .contact-field input,
+  .contact-field select,
+  .contact-field textarea {
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    background: var(--bg-light);
+    border: 1px solid var(--line-light);
+    border-radius: 10px;
+    color: var(--text-dark);
+    transition: border-color 0.2s var(--easing), box-shadow 0.2s var(--easing);
+    width: 100%;
+  }
+  .contact-field textarea {
+    resize: vertical;
+    min-height: 96px;
+    line-height: 1.5;
+  }
+  .contact-field input:focus,
+  .contact-field select:focus,
+  .contact-field textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 4px rgba(32,106,106,0.10);
+  }
+  .contact-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .contact-form-disclaimer {
+    font-size: 0.8125rem;
+    color: var(--text-dark-muted);
+  }
+  @media (max-width: 600px) {
+    .contact-field-row { grid-template-columns: 1fr; }
+  }
+
+  /* Step 3: Success */
+  .contact-success {
+    background: var(--bg-light-2);
+    border: 1px solid var(--line-light);
+    border-radius: 22px;
+    padding: clamp(48px, 6vw, 64px) clamp(28px, 4vw, 40px);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+  }
+  .contact-success-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(32,106,106,0.12), rgba(94,184,138,0.12));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal);
+  }
+  .contact-success h3 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+  .contact-success p {
+    color: var(--text-dark-muted);
+    margin-bottom: 28px;
+    max-width: 44ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Quick contact info below form */
+  .contact-quick {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 720px;
+    margin: 56px auto 0;
+    padding-top: 36px;
+    border-top: 1px solid var(--line-light);
+  }
+  .contact-quick-item { text-align: center; }
+  .contact-quick-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .contact-quick-item a,
+  .contact-quick-item span:not(.contact-quick-label) {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+  .contact-quick-item a:hover { color: var(--teal); }
+  @media (max-width: 720px) {
+    .contact-quick { grid-template-columns: 1fr; gap: 24px; }
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  .footer {
+    background: var(--bg-dark);
+    color: var(--text-light);
+    padding: 48px clamp(20px, 5vw, 80px);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.78);
+    font-weight: 600;
+  }
+  .footer-brand img { width: 28px; height: 28px; }
+  .footer-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 0.875rem;
+    color: var(--text-light-dim);
+  }
+  .footer-meta a { color: var(--text-light-muted); transition: color 0.2s var(--easing); }
+  .footer-meta a:hover { color: #fff; }
+
+  /* ============================================================
+     FLOATING AI ASSISTANT
+     ============================================================ */
+  .ai-widget {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 90;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s var(--easing), transform 0.4s var(--easing);
+    pointer-events: none;
+  }
+  .ai-widget.in {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .ai-widget-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 20px 12px 14px;
+    background: var(--gradient-primary);
+    color: #fff;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 8px 24px rgba(32,106,106,0.32);
+    transition: transform 0.2s var(--easing), box-shadow 0.2s var(--easing);
+  }
+  .ai-widget-trigger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(32,106,106,0.40);
+  }
+  .ai-widget-trigger-icon {
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-widget-panel {
+    width: 380px;
+    height: 560px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 80px);
+    background: var(--bg-light-2);
+    border: 1px solid var(--line-light);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(20,36,36,0.18), 0 4px 14px rgba(20,36,36,0.06);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+    transform-origin: bottom right;
+    transition: opacity 0.3s var(--easing), transform 0.3s var(--easing);
+  }
+  .ai-widget-panel.in {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .ai-widget-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line-light);
+    flex-shrink: 0;
+  }
+  .ai-widget-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .ai-widget-info { flex: 1; min-width: 0; }
+  .ai-widget-name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: -0.005em;
+    line-height: 1.2;
+  }
+  .ai-widget-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--text-dark-muted);
+    margin-top: 2px;
+  }
+  .ai-widget-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 0 rgba(94,184,138,0.7);
+    animation: pulse 2s var(--easing) infinite;
+  }
+  .ai-widget-close {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 10px;
+    color: var(--text-dark-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s var(--easing), color 0.2s var(--easing);
+  }
+  .ai-widget-close:hover {
+    background: rgba(20,36,36,0.06);
+    color: var(--text-dark);
+  }
+
+  .ai-widget-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ai-widget-message {
+    max-width: 86%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    animation: ai-msg-in 0.3s var(--easing);
+  }
+  .ai-widget-message-bot {
+    background: var(--bg-light);
+    color: var(--text-dark);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .ai-widget-message-user {
+    background: var(--teal);
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .ai-widget-typing {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 12px 14px;
+  }
+  .ai-widget-typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-dark-muted);
+    opacity: 0.5;
+    animation: ai-typing 1.4s ease-in-out infinite;
+  }
+  .ai-widget-typing span:nth-child(2) { animation-delay: 0.18s; }
+  .ai-widget-typing span:nth-child(3) { animation-delay: 0.36s; }
+
+  @keyframes ai-msg-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes ai-typing {
+    0%, 100% { opacity: 0.3; transform: translateY(0); }
+    50%      { opacity: 1; transform: translateY(-3px); }
+  }
+
+  .ai-widget-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 18px 12px;
+    flex-shrink: 0;
+  }
+  .ai-widget-chip {
+    padding: 7px 13px;
+    background: var(--bg-light);
+    border: 1px solid var(--line-light);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: border-color 0.2s var(--easing), background 0.2s var(--easing);
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .ai-widget-chip:hover {
+    border-color: var(--teal);
+    background: rgba(32,106,106,0.04);
+  }
+
+  .ai-widget-input {
+    display: flex;
+    gap: 8px;
+    padding: 12px 18px 16px;
+    border-top: 1px solid var(--line-light);
+    flex-shrink: 0;
+  }
+  .ai-widget-input input {
+    flex: 1;
+    padding: 10px 14px;
+    font-size: 0.875rem;
+    background: var(--bg-light);
+    border: 1px solid var(--line-light);
+    border-radius: 999px;
+    color: var(--text-dark);
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s var(--easing), box-shadow 0.2s var(--easing);
+  }
+  .ai-widget-input input:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(32,106,106,0.10);
+  }
+  .ai-widget-input button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.15s var(--easing);
+  }
+  .ai-widget-input button:hover { transform: translateY(-1px); }
+
+  @media (max-width: 480px) {
+    .ai-widget {
+      bottom: 16px;
+      right: 16px;
+      left: 16px;
+    }
+    .ai-widget-trigger { width: 100%; justify-content: center; }
+    .ai-widget-panel {
+      width: 100%;
+      height: 70vh;
+    }
+  }
+
+  /* ============================================================
+     REVEAL ANIMATION
+     ============================================================ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s var(--easing), transform 1s var(--easing);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">
+      <img src="assets/mkflex_logo.png" alt="MK Flex">
+      <span>MK Flex</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#diensten">Diensten</a></li>
+      <li><a href="#specialisaties">Specialisaties</a></li>
+      <li><a href="#werkwijze">Werkwijze</a></li>
+      <li><a href="#ai">Toekomst</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">
+      Contact
+      <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="top">
+  <div class="orb teal" data-parallax="0.3" style="width:520px;height:520px;top:-160px;left:-180px;"></div>
+  <div class="orb green" data-parallax="0.2" style="width:420px;height:420px;bottom:-160px;right:-120px;opacity:0.32;"></div>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="badge reveal">
+          <span class="badge-dot" aria-hidden="true"></span>
+          NBBU-gecertificeerd uitzendbureau
+        </div>
+        <h1 class="reveal" style="--reveal-delay:0.1s;">
+          Zeker in <span class="gradient-text">zorg.</span>
+        </h1>
+        <p class="hero-subtitle reveal" style="--reveal-delay:0.2s;">
+          Al meer dan 10 jaar verbinden wij zorgprofessionals met de juiste plek. Persoonlijk, betrouwbaar en altijd met oog voor kwaliteit.
+        </p>
+        <div class="hero-buttons reveal" style="--reveal-delay:0.3s;">
+          <a href="#contact" class="btn btn-primary">
+            Ik zoek personeel
+            <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            Ik zoek een baan
+            <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="logo-stage reveal" style="--reveal-delay:0.15s;">
+        <canvas id="logo-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <span class="scroll-indicator-line"></span>
+  </div>
+</section>
+
+<!-- ============================================================
+     TRUST BAR — certifications below hero
+     ============================================================ -->
+<div class="trustbar" aria-label="Certificeringen">
+  <div class="trustbar-inner">
+    <span class="trustbar-label">Aangesloten bij &amp; gecertificeerd door</span>
+    <div class="trustbar-item">
+      <span class="trustbar-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3.5 3.5L13 5"/></svg>
+      </span>
+      NBBU-gecertificeerd
+    </div>
+    <div class="trustbar-item">
+      <span class="trustbar-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3.5 3.5L13 5"/></svg>
+      </span>
+      NEN&#8209;4400&#8209;1
+    </div>
+    <div class="trustbar-item">
+      <span class="trustbar-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3.5 3.5L13 5"/></svg>
+      </span>
+      SNA-keurmerk
+    </div>
+    <div class="trustbar-item">
+      <span class="trustbar-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3.5 3.5L13 5"/></svg>
+      </span>
+      Erkend leerbedrijf
+    </div>
+    <div class="trustbar-item">
+      <span class="trustbar-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3.5 3.5L13 5"/></svg>
+      </span>
+      KvK 86028189
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     STATS STRIP
+     ============================================================ -->
+<section class="stats light">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <div class="stat-value"><span class="counter" data-target="10">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Jaar ervaring</div>
+      </div>
+      <div class="stat reveal" style="--reveal-delay:0.08s;">
+        <div class="stat-value"><span class="counter" data-target="500">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Zorgprofessionals geplaatst</div>
+      </div>
+      <div class="stat reveal" style="--reveal-delay:0.16s;">
+        <div class="stat-value"><span class="counter" data-target="150">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Zorginstellingen</div>
+      </div>
+      <div class="stat reveal" style="--reveal-delay:0.24s;">
+        <div class="stat-value"><span class="counter" data-target="98">0</span><span class="stat-suffix">%</span></div>
+        <div class="stat-label">Klanttevredenheid</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MARQUEE
+     ============================================================ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee-track">
+    <!-- filled by JS for seamless loop -->
+  </div>
+</div>
+
+<!-- ============================================================
+     BANNER (Zutphen — autoplay drone video)
+     Video:  assets/mkflex_banner.mp4
+     Poster: assets/zutphen-banner.webp (shown before video plays
+             and as graceful fallback if video can't autoplay).
+     ============================================================ -->
+<section class="banner" id="banner" aria-label="Onze regio">
+  <video class="banner-video"
+         autoplay muted loop playsinline preload="auto"
+         poster="assets/zutphen-banner.webp"
+         aria-hidden="true">
+    <source src="assets/mkflex_banner.mp4" type="video/mp4">
+  </video>
+  <div class="banner-content reveal">
+    <div class="banner-label">Lokaal verankerd</div>
+    <h2 class="banner-title">Geworteld in Zutphen.<br>Actief in heel Nederland.</h2>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section class="light" id="diensten">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Wat wij doen</span>
+      <h2>Drie manieren waarop wij<br>de zorg versterken.</h2>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card reveal">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="10" r="3.5"/>
+            <circle cx="19" cy="10" r="3.5"/>
+            <path d="M3 22c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
+            <path d="M13 22c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
+          </svg>
+        </div>
+        <h3>Uitzenden &amp; Detacheren</h3>
+        <p>Gekwalificeerde zorgprofessionals voor tijdelijke of langdurige inzet. Flexibel, betrouwbaar en altijd met de juiste kwalificaties.</p>
+      </article>
+
+      <article class="service-card reveal" style="--reveal-delay:0.1s;">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13" cy="13" r="8"/>
+            <circle cx="13" cy="13" r="3.5"/>
+            <path d="M19 19l5 5"/>
+          </svg>
+        </div>
+        <h3>Werving &amp; Selectie</h3>
+        <p>De juiste professional voor een vaste positie. Wij screenen op vakmanschap, persoonlijkheid en fit met de organisatie.</p>
+      </article>
+
+      <article class="service-card reveal" style="--reveal-delay:0.2s;">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 3l9 4v6c0 6-3.8 10.5-9 12-5.2-1.5-9-6-9-12V7l9-4z"/>
+            <path d="M9.5 14l3 3 6-6"/>
+          </svg>
+        </div>
+        <h3>Zorgbeveiliging</h3>
+        <p>Via De Zorgsupport leveren wij beveiligings- en ondersteuningspersoneel voor zorginstellingen. Professioneel en integer.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SPECIALTIES
+     ============================================================ -->
+<section class="light" id="specialisaties">
+  <div class="orb teal" data-parallax="0.22" style="width:480px;height:480px;top:-160px;right:-180px;opacity:0.18;"></div>
+  <div class="orb green" data-parallax="0.16" style="width:360px;height:360px;bottom:-140px;left:-120px;opacity:0.16;"></div>
+
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Specialisaties</span>
+      <h2>Expert in zes zorgsectoren.</h2>
+    </div>
+
+    <div class="specialties-grid">
+      <article class="specialty-card reveal">
+        <span class="specialty-num">01</span>
+        <h3>GGZ</h3>
+        <p>Psychiatrie, groepsbegeleiders, sociotherapeuten en verpleegkundigen.</p>
+      </article>
+      <article class="specialty-card reveal" style="--reveal-delay:0.06s;">
+        <span class="specialty-num">02</span>
+        <h3>Gehandicaptenzorg</h3>
+        <p>Begeleiders en verzorgenden voor mensen met een beperking.</p>
+      </article>
+      <article class="specialty-card reveal" style="--reveal-delay:0.12s;">
+        <span class="specialty-num">03</span>
+        <h3>Jeugdzorg</h3>
+        <p>Professionals voor jeugdhulpverlening en gezinsbegeleiding.</p>
+      </article>
+      <article class="specialty-card reveal" style="--reveal-delay:0.18s;">
+        <span class="specialty-num">04</span>
+        <h3>Verslavingszorg</h3>
+        <p>Ervaren hulpverleners voor behandeling van verslavingsproblematiek.</p>
+      </article>
+      <article class="specialty-card reveal" style="--reveal-delay:0.24s;">
+        <span class="specialty-num">05</span>
+        <h3>Ouderenzorg</h3>
+        <p>Verzorgenden en verpleegkundigen voor verpleeghuizen en thuiszorg.</p>
+      </article>
+      <article class="specialty-card reveal" style="--reveal-delay:0.30s;">
+        <span class="specialty-num">06</span>
+        <h3>Onderwijs</h3>
+        <p>Onderwijsprofessionals voor speciaal onderwijs en ondersteunende functies.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TIMELINE
+     ============================================================ -->
+<section class="light" id="werkwijze">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="label">Hoe wij werken</span>
+      <h2>Van vraag tot perfecte match.</h2>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="timeline-line" aria-hidden="true"></div>
+
+      <div class="timeline-step reveal">
+        <div class="timeline-num">01</div>
+        <div class="timeline-content">
+          <h3>Kennismaking &amp; inventarisatie</h3>
+          <p>We luisteren naar wat u zoekt. Niet alleen de functie-eisen, maar ook de cultuur, het team en de dynamiek van uw instelling.</p>
+        </div>
+      </div>
+
+      <div class="timeline-step reveal" style="--reveal-delay:0.1s;">
+        <div class="timeline-num">02</div>
+        <div class="timeline-content">
+          <h3>Selectie &amp; matching</h3>
+          <p>Elke kandidaat wordt beoordeeld op vakmanschap, persoonlijkheid en fit. Niet alleen beschikbaarheid — maar de juiste match.</p>
+        </div>
+      </div>
+
+      <div class="timeline-step reveal" style="--reveal-delay:0.2s;">
+        <div class="timeline-num">03</div>
+        <div class="timeline-content">
+          <h3>Plaatsing &amp; begeleiding</h3>
+          <p>Na plaatsing blijven wij betrokken. We monitoren de tevredenheid aan beide kanten. Geen eenmalige transactie — een doorlopende relatie.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="light testimonials" id="ervaringen">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="label">Ervaringen</span>
+      <h2>Ervaringen van<br>onze mensen.</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <article class="testimonial reveal">
+        <p class="testimonial-quote">&ldquo;Ik kreeg niet zomaar de eerstvolgende vacature. Ze namen de tijd om te begrijpen wat bij mij past — en bij welk team.&rdquo;</p>
+        <div class="testimonial-person">
+          <img src="assets/people/person1.jpg" alt="" class="testimonial-avatar" loading="lazy">
+          <div class="testimonial-meta">
+            <div class="testimonial-name">Lars</div>
+            <div class="testimonial-role">Verpleegkundige · Ouderenzorg</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial reveal" style="--reveal-delay:0.1s;">
+        <p class="testimonial-quote">&ldquo;Geen anonieme planner aan de telefoon. Ik bel met iemand die mijn naam kent. Dat scheelt enorm.&rdquo;</p>
+        <div class="testimonial-person">
+          <img src="assets/people/person2.jpg" alt="" class="testimonial-avatar" loading="lazy">
+          <div class="testimonial-meta">
+            <div class="testimonial-name">Yara</div>
+            <div class="testimonial-role">Sociotherapeut · GGZ</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial reveal" style="--reveal-delay:0.2s;">
+        <p class="testimonial-quote">&ldquo;Bij elke nieuwe plek krijg ik een eerlijk verhaal vooraf. Geen verrassingen, geen mooie praatjes.&rdquo;</p>
+        <div class="testimonial-person">
+          <img src="assets/people/person3.jpg" alt="" class="testimonial-avatar" loading="lazy">
+          <div class="testimonial-meta">
+            <div class="testimonial-name">Iris</div>
+            <div class="testimonial-role">Begeleider · Jeugdzorg</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LIVE AI MATCH DEMO
+     ============================================================ -->
+<section class="light demo-section" id="demo">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="label">Live demo</span>
+      <h2>Probeer onze AI-matching.</h2>
+      <p class="lead">Beschrijf je personeelsvraag — onze AI laat in seconden zien welke kandidaten passen en waarom.</p>
+    </div>
+
+    <div class="demo-card reveal">
+      <textarea id="demo-input"
+                placeholder="Bijv. 'Sociotherapeut, 24 uur per week, regio Apeldoorn, ervaring met forensische zorg, sterk in de-escalatie.'"
+                rows="3"></textarea>
+      <div class="demo-card-actions">
+        <span class="demo-hint">Demo · resultaten binnen 4 seconden</span>
+        <button id="demo-submit" class="btn btn-primary">
+          Match
+          <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="demo-status" id="demo-status" hidden>
+      <span class="demo-pulse" aria-hidden="true"></span>
+      <span id="demo-status-text"></span>
+    </div>
+
+    <div class="demo-results" id="demo-results" hidden></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     AI VISION
+     ============================================================ -->
+<section class="dark ai-section" id="ai">
+  <div class="orb teal" data-parallax="0.22" style="width:560px;height:560px;top:-180px;left:-200px;opacity:0.32;"></div>
+  <div class="orb green" data-parallax="0.16" style="width:420px;height:420px;bottom:-140px;right:-160px;opacity:0.22;"></div>
+
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label on-dark">De toekomst</span>
+      <h2>Wat als technologie het<br>repetitieve werk overneemt?</h2>
+      <p class="lead">75% van de kenniswerkers gebruikt AI op het werk. Maar slechts 14% doet het structureel. De zorg staat voor dezelfde vraag: waar voegt de mens waarde toe, en wat kan slimmer?</p>
+    </div>
+
+    <div class="ai-grid">
+      <article class="ai-card reveal">
+        <div class="ai-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="2"/>
+            <path d="M11 5v3M11 14v3M5 11h3M14 11h3M7 7l2 2M13 13l2 2M7 15l2-2M13 9l2-2"/>
+          </svg>
+        </div>
+        <h3>Intelligente matching</h3>
+        <p>AI analyseert profielen, voorkeuren en kwalificaties. Stelt optimale matches voor. Vermindert handmatige screening met 70-80%.</p>
+      </article>
+
+      <article class="ai-card reveal" style="--reveal-delay:0.1s;">
+        <div class="ai-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="14" height="16" rx="2"/>
+            <path d="M8 8h6M8 11h6M8 14h4"/>
+            <path d="M14 17l1.5 1.5L19 15"/>
+          </svg>
+        </div>
+        <h3>Geautomatiseerde compliance</h3>
+        <p>BIG-registratie, VOG-checks en contractgeneratie draaien continu zonder menselijke tussenkomst.</p>
+      </article>
+
+      <article class="ai-card reveal" style="--reveal-delay:0.2s;">
+        <div class="ai-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17l5-5 4 4 7-8"/>
+            <path d="M14 8h5v5"/>
+          </svg>
+        </div>
+        <h3>Voorspellende planning</h3>
+        <p>Patroonherkenning identificeert personeelstekorten vóórdat ze problemen worden.</p>
+      </article>
+    </div>
+
+    <p class="ai-closing reveal" style="--reveal-delay:0.15s;">
+      De persoonlijke aanpak van MK Flex blijft. <em>Het repetitieve werk niet.</em>
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     CO-BRANDING — MKFLEX × VELDWORKS
+     ============================================================ -->
+<section class="cobrand" aria-label="Samenwerking">
+  <div class="cobrand-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="cobrand-card reveal">
+      <div class="cobrand-side">
+        <img src="assets/mkflex_logo.png" alt="MK Flex" class="cobrand-logo cobrand-logo-mkflex">
+        <div class="cobrand-name">MK FLEX</div>
+      </div>
+      <div class="cobrand-x" aria-hidden="true">×</div>
+      <div class="cobrand-side">
+        <div class="cobrand-vw" aria-hidden="true">
+          <span class="cobrand-vw-letters">VW</span>
+          <span class="cobrand-vw-dot"></span>
+        </div>
+        <div class="cobrand-name">VELDWORKS</div>
+      </div>
+    </div>
+    <p class="cobrand-tag reveal" style="--reveal-delay:0.1s;">
+      Een proof-of-concept gebouwd door VeldWorks voor MK Flex.<br>
+      <span>Een uitzendbureau verkoopt coördinatie. Negen jaar geleden was dat een schaars goed.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY MK FLEX
+     ============================================================ -->
+<section class="light" id="waarom">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-quote-wrap reveal">
+        <div class="why-circle">
+          <p>Goede zorg begint bij mensen die zich gewaardeerd voelen.</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="--reveal-delay:0.1s;">
+        <span class="label">Waarom MK Flex</span>
+        <h2>Persoonlijk, ervaren en altijd bereikbaar.</h2>
+        <ul class="why-list">
+          <li>
+            <span class="why-check"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l3.5 3.5L12 4"/></svg></span>
+            Meer dan 10 jaar ervaring in de zorgsector
+          </li>
+          <li>
+            <span class="why-check"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l3.5 3.5L12 4"/></svg></span>
+            NBBU-gecertificeerd
+          </li>
+          <li>
+            <span class="why-check"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l3.5 3.5L12 4"/></svg></span>
+            Persoonlijke aanpak — geen call-center
+          </li>
+          <li>
+            <span class="why-check"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l3.5 3.5L12 4"/></svg></span>
+            Landelijke dekking, lokale kennis
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
+<section class="light cta-section" id="contact">
+  <div class="orb teal" data-parallax="0.18" style="width:600px;height:600px;top:-220px;left:50%;transform:translateX(-50%);opacity:0.14;"></div>
+
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="label">Contact</span>
+      <h2>Neem vrijblijvend contact op.</h2>
+      <p class="lead">Eén korte vraag — werkgever of werkzoekende? Dan komt je bericht direct bij de juiste persoon.</p>
+    </div>
+
+    <div class="contact-flow reveal" style="--reveal-delay:0.1s;">
+      <!-- Step 1: Choice -->
+      <div class="contact-choice" id="contact-choice">
+        <button type="button" class="contact-choice-card" data-role="werkgever">
+          <span class="contact-choice-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="7" width="20" height="21" rx="1.5"/>
+              <path d="M11 13h.01M16 13h.01M21 13h.01M11 18h.01M16 18h.01M21 18h.01"/>
+              <path d="M14 28v-4h4v4"/>
+            </svg>
+          </span>
+          <span class="contact-choice-title">Ik zoek personeel</span>
+          <span class="contact-choice-sub">Voor zorginstellingen</span>
+        </button>
+        <button type="button" class="contact-choice-card" data-role="werknemer">
+          <span class="contact-choice-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="16" cy="11" r="5"/>
+              <path d="M6 28c0-5.5 4.5-10 10-10s10 4.5 10 10"/>
+            </svg>
+          </span>
+          <span class="contact-choice-title">Ik zoek werk</span>
+          <span class="contact-choice-sub">Voor zorgprofessionals</span>
+        </button>
+      </div>
+
+      <!-- Step 2: Form -->
+      <form class="contact-form" id="contact-form" hidden novalidate>
+        <button type="button" class="contact-form-back" id="contact-form-back">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4l-4 4 4 4"/></svg>
+          Andere keuze
+        </button>
+        <h3 id="contact-form-title">Vertel ons wat je zoekt.</h3>
+        <div class="contact-form-fields" id="contact-form-fields"></div>
+        <div class="contact-form-actions">
+          <button type="submit" class="btn btn-primary">
+            Verstuur bericht
+            <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </button>
+          <span class="contact-form-disclaimer">We reageren binnen 24 uur.</span>
+        </div>
+      </form>
+
+      <!-- Step 3: Success -->
+      <div class="contact-success" id="contact-success" hidden>
+        <div class="contact-success-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="24" r="22"/>
+            <path d="M14 24l7 7 14-14"/>
+          </svg>
+        </div>
+        <h3>Bericht verstuurd.</h3>
+        <p id="contact-success-msg">We nemen binnen 24 uur contact met je op.</p>
+        <button type="button" class="btn btn-outline" id="contact-success-reset">Nieuw bericht</button>
+      </div>
+    </div>
+
+    <div class="contact-quick reveal" style="--reveal-delay:0.2s;">
+      <div class="contact-quick-item">
+        <span class="contact-quick-label">Telefoon</span>
+        <a href="tel:0850185081">085 — 018 50 81</a>
+      </div>
+      <div class="contact-quick-item">
+        <span class="contact-quick-label">E-mail</span>
+        <a href="mailto:info@mkflex.nl">info@mkflex.nl</a>
+      </div>
+      <div class="contact-quick-item">
+        <span class="contact-quick-label">Adres</span>
+        <span>Gelderhorst 1E, Zutphen</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EMPLOYEE OF THE MONTH (slim band)
+     Photo: drop file at assets/people/employee-of-month.jpg
+     ============================================================ -->
+<section class="employee-band" aria-label="Werknemer van de maand">
+  <div class="employee-card reveal">
+    <div class="employee-photo-wrap">
+      <img src="assets/people/rintje.jpg" alt="Rintje" class="employee-photo" loading="lazy">
+      <span class="employee-crown" aria-hidden="true">
+        <svg viewBox="0 0 40 32" width="44" height="36" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="crown-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F4D26B"/>
+              <stop offset="55%" stop-color="#E0B848"/>
+              <stop offset="100%" stop-color="#B68B2B"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#crown-grad)" stroke="#8C691E" stroke-width="0.6" d="M3 12 L9 17 L17 6 L20 4 L23 6 L31 17 L37 12 L34 27 L6 27 Z"/>
+          <circle cx="3" cy="12" r="2.2" fill="#F4D26B" stroke="#8C691E" stroke-width="0.5"/>
+          <circle cx="37" cy="12" r="2.2" fill="#F4D26B" stroke="#8C691E" stroke-width="0.5"/>
+          <circle cx="20" cy="3" r="2.2" fill="#F4D26B" stroke="#8C691E" stroke-width="0.5"/>
+          <circle cx="20" cy="20" r="1.6" fill="#C2412A"/>
+          <circle cx="13" cy="22" r="1.2" fill="#1A5C5C"/>
+          <circle cx="27" cy="22" r="1.2" fill="#1A5C5C"/>
+        </svg>
+      </span>
+    </div>
+    <div class="employee-meta">
+      <div class="employee-label">Werknemer van de maand</div>
+      <div class="employee-name">Rintje</div>
+      <div class="employee-quote">&ldquo;Rintje komt elke ochtend met energie binnen — en het hele team gaat erin mee.&rdquo;</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/mkflex_logo.png" alt="">
+      <span>MK Flex B.V.</span>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 MK Flex</span>
+      <span>KvK 86028189</span>
+      <a href="#">Privacy</a>
+      <a href="#">Voorwaarden</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     FLOATING AI ASSISTANT
+     ============================================================ -->
+<div class="ai-widget" id="ai-widget" hidden>
+  <button class="ai-widget-trigger" id="ai-widget-trigger" type="button" aria-label="Open AI-assistent">
+    <span class="ai-widget-trigger-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 L13.5 8.5 L19 10 L13.5 11.5 L12 17 L10.5 11.5 L5 10 L10.5 8.5 Z"/>
+        <path d="M19 17 L19.6 19 L21.5 19.5 L19.6 20 L19 22 L18.4 20 L16.5 19.5 L18.4 19 Z"/>
+      </svg>
+    </span>
+    <span>Vraag onze AI</span>
+  </button>
+
+  <div class="ai-widget-panel" id="ai-widget-panel" hidden>
+    <header class="ai-widget-header">
+      <div class="ai-widget-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12 3 L13.5 8.5 L19 10 L13.5 11.5 L12 17 L10.5 11.5 L5 10 L10.5 8.5 Z"/>
+        </svg>
+      </div>
+      <div class="ai-widget-info">
+        <div class="ai-widget-name">MK Flex Assistent</div>
+        <div class="ai-widget-status">
+          <span class="ai-widget-dot" aria-hidden="true"></span>
+          Online &middot; reageert direct
+        </div>
+      </div>
+      <button class="ai-widget-close" id="ai-widget-close" type="button" aria-label="Sluiten">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+    </header>
+
+    <div class="ai-widget-messages" id="ai-widget-messages" aria-live="polite">
+      <div class="ai-widget-message ai-widget-message-bot">
+        Hoi! Ik ben de MK Flex AI-assistent. Stel een vraag — of kies een onderwerp hieronder.
+      </div>
+    </div>
+
+    <div class="ai-widget-quick" id="ai-widget-quick">
+      <button type="button" class="ai-widget-chip" data-q="salaris">Wat verdien ik?</button>
+      <button type="button" class="ai-widget-chip" data-q="match">Hoe lang duurt een match?</button>
+      <button type="button" class="ai-widget-chip" data-q="specialisaties">Welke specialisaties?</button>
+      <button type="button" class="ai-widget-chip" data-q="nen4400">Wat is NEN-4400?</button>
+    </div>
+
+    <form class="ai-widget-input" id="ai-widget-form">
+      <input type="text" id="ai-widget-text" placeholder="Stel een vraag…" autocomplete="off" aria-label="Vraag">
+      <button type="submit" aria-label="Verstuur">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3 8l5-5 5 5"/></svg>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+     THREE.JS
+     ============================================================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ----------------------------------------------------
+     STATE
+     ---------------------------------------------------- */
+  let scrollY = window.scrollY || 0;
+  let docHeight = 1;
+  function updateDocHeight() {
+    docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  /* ----------------------------------------------------
+     NAVBAR scroll state
+     ---------------------------------------------------- */
+  const nav = document.getElementById('nav');
+
+  /* ----------------------------------------------------
+     PARALLAX ORBS
+     ---------------------------------------------------- */
+  const orbs = Array.from(document.querySelectorAll('[data-parallax]')).map(el => ({
+    el: el,
+    speed: parseFloat(el.dataset.parallax) || 0.2,
+    baseTransform: el.style.transform || ''
+  }));
+
+  /* ----------------------------------------------------
+     MARQUEE — fill track for seamless loop
+     ---------------------------------------------------- */
+  const marqueeItems = [
+    'GGZ-instellingen',
+    'Gehandicaptenzorg',
+    'Ouderenzorg',
+    'Verslavingszorg',
+    'Jeugdzorg',
+    'Onderwijs',
+    'Beveiligingspersoneel',
+    'Zorgondersteuning',
+    'Werving & Selectie',
+    'Flexpool',
+    'Detachering'
+  ];
+  const track = document.getElementById('marquee-track');
+  if (track) {
+    const oneSet = marqueeItems.map(t => `<span class="marquee-item">${t}</span>`).join('');
+    track.innerHTML = oneSet + oneSet; // duplicate for seamless loop
+  }
+
+  /* ----------------------------------------------------
+     REVEAL on intersection
+     ---------------------------------------------------- */
+  const reveals = document.querySelectorAll('.reveal');
+  const timeline = document.getElementById('timeline');
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    reveals.forEach(r => io.observe(r));
+
+    if (timeline) {
+      const tlIO = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            timeline.classList.add('in-view');
+            tlIO.unobserve(timeline);
+          }
+        });
+      }, { threshold: 0.2 });
+      tlIO.observe(timeline);
+    }
+  } else {
+    reveals.forEach(r => r.classList.add('in-view'));
+    if (timeline) timeline.classList.add('in-view');
+  }
+
+  /* ----------------------------------------------------
+     ANIMATED COUNTERS — easeOutQuart over 2s
+     ---------------------------------------------------- */
+  const counters = document.querySelectorAll('.counter');
+  const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
+
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const duration = 2000;
+    const start = performance.now();
+    function tick(now) {
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / duration);
+      const value = Math.round(easeOutQuart(t) * target);
+      el.textContent = value.toLocaleString('nl-NL');
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  if ('IntersectionObserver' in window) {
+    const cIO = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          cIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(c => cIO.observe(c));
+  } else {
+    counters.forEach(c => animateCounter(c));
+  }
+
+  /* ----------------------------------------------------
+     THREE.JS LOGO — back-to-back planes, scroll-driven rotation
+     ---------------------------------------------------- */
+  const canvas = document.getElementById('logo-canvas');
+  const stage = canvas ? canvas.parentElement : null;
+  let logoGroup = null;
+  let renderer = null;
+  let scene = null;
+  let camera = null;
+  let webglOK = false;
+
+  function hasWebGL() {
+    try {
+      const c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+    } catch (e) { return false; }
+  }
+
+  function initThree() {
+    if (!canvas || !window.THREE) return false;
+    if (!hasWebGL()) return false;
+
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setClearColor(0x000000, 0);
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      camera.position.set(0, 0, 5);
+
+      // Lighting — soft ambient + key + rim, for subtle reflection on the surface
+      const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+      scene.add(ambient);
+      const key = new THREE.DirectionalLight(0xffffff, 0.55);
+      key.position.set(3, 4, 5);
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0x8AC4B4, 0.35);
+      rim.position.set(-3, -2, 4);
+      scene.add(rim);
+
+      // Texture(s) — front uses original, back uses horizontally-mirrored
+      // sampling so the rotated-180° back plane reads correct (not mirrored).
+      const loader = new THREE.TextureLoader();
+      const onTextureLoad = (tex) => {
+        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.generateMipmaps = false;
+        // Render once now that the texture is ready — guarantees the
+        // logo appears even if rAF is throttled in this context.
+        if (renderer && scene && camera) renderer.render(scene, camera);
+      };
+
+      // One shared texture for both sides; the back plane gets a
+      // UV-flipped geometry so the logo reads correctly when rotated 180°.
+      const texLogo = loader.load('assets/mkflex_logo.png', onTextureLoad);
+
+      const makeMat = () => new THREE.MeshStandardMaterial({
+        map: texLogo,
+        transparent: true,
+        side: THREE.FrontSide,
+        roughness: 0.45,
+        metalness: 0.18,
+        alphaTest: 0.02
+      });
+
+      const geoFront = new THREE.PlaneGeometry(2.6, 2.6);
+      const geoBack = geoFront.clone();
+      // Mirror the back plane's UVs horizontally so the logo isn't reversed.
+      const uvAttr = geoBack.attributes.uv;
+      for (let i = 0; i < uvAttr.count; i++) {
+        uvAttr.setX(i, 1 - uvAttr.getX(i));
+      }
+      uvAttr.needsUpdate = true;
+
+      const front = new THREE.Mesh(geoFront, makeMat());
+      front.position.z = 0.012;
+      const back = new THREE.Mesh(geoBack, makeMat());
+      back.position.z = -0.012;
+      back.rotation.y = Math.PI;
+
+      logoGroup = new THREE.Group();
+      logoGroup.add(front);
+      logoGroup.add(back);
+      // small initial tilt for depth feel
+      logoGroup.rotation.x = -0.04;
+      scene.add(logoGroup);
+
+      resizeThree();
+      return true;
+    } catch (e) {
+      console.warn('Three.js init failed:', e);
+      return false;
+    }
+  }
+
+  function resizeThree() {
+    if (!renderer || !stage) return;
+    const w = stage.clientWidth;
+    const h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+
+  function activateFallback() {
+    if (!canvas || !stage) return;
+    canvas.style.display = 'none';
+    const wrap = document.createElement('div');
+    wrap.className = 'logo-fallback';
+    const img = document.createElement('img');
+    img.src = 'assets/mkflex_logo.png';
+    img.alt = 'MK Flex';
+    wrap.appendChild(img);
+    stage.appendChild(wrap);
+    stage.dataset.fallback = '1';
+  }
+
+  /* ----------------------------------------------------
+     SCROLL-DRIVEN UPDATE
+     Runs synchronously on every scroll event AND once via
+     rAF for smoothness. Not dependent on continuous rAF
+     firing (which can be throttled in offscreen iframes).
+     ---------------------------------------------------- */
+  function applyScroll() {
+    const sy = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+
+    if (sy > 50) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+
+    for (let i = 0; i < orbs.length; i++) {
+      const o = orbs[i];
+      o.el.style.transform = `${o.baseTransform} translate3d(0, ${sy * o.speed * -0.3}px, 0)`;
+    }
+
+    // Full 360° rotation completes within the first viewport of scroll —
+    // by the time the hero is out of view, the logo has done one clean turn.
+    const rotEnd = Math.max(1, window.innerHeight);
+    const progress = Math.min(1, Math.max(0, sy / rotEnd));
+    const angle = progress * Math.PI * 2;
+    if (logoGroup) {
+      logoGroup.rotation.y = angle;
+    } else if (stage && stage.dataset.fallback === '1') {
+      const img = stage.querySelector('img');
+      if (img) img.style.transform = `rotateY(${progress * 360}deg)`;
+    }
+
+    if (renderer && scene && camera) {
+      renderer.render(scene, camera);
+    }
+  }
+
+  // Continuous rAF render loop — gives buttery-smooth lighting/anim
+  // when rAF is alive. If rAF is throttled, scroll-handler still works.
+  function rafLoop() {
+    applyScroll();
+    requestAnimationFrame(rafLoop);
+  }
+
+  /* ----------------------------------------------------
+     RESIZE
+     ---------------------------------------------------- */
+  let resizeTimer = null;
+  function onResize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      updateDocHeight();
+      resizeThree();
+    }, 80);
+  }
+
+  /* ----------------------------------------------------
+     BOOTSTRAP
+     ---------------------------------------------------- */
+  webglOK = initThree();
+  if (!webglOK) activateFallback();
+
+  updateDocHeight();
+  applyScroll();
+  requestAnimationFrame(rafLoop);
+
+  // Scroll listener — primary path for rotation updates
+  window.addEventListener('scroll', applyScroll, { passive: true });
+  window.addEventListener('resize', onResize);
+  window.addEventListener('load', () => {
+    updateDocHeight();
+    resizeThree();
+    applyScroll();
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      updateDocHeight();
+      resizeThree();
+      applyScroll();
+    });
+  }
+
+  /* ----------------------------------------------------
+     FLOATING AI ASSISTANT — scripted Q&A
+     ---------------------------------------------------- */
+  (function setupAiWidget() {
+    const widget = document.getElementById('ai-widget');
+    const trigger = document.getElementById('ai-widget-trigger');
+    const panel = document.getElementById('ai-widget-panel');
+    const closeBtn = document.getElementById('ai-widget-close');
+    const messages = document.getElementById('ai-widget-messages');
+    const chips = document.querySelectorAll('.ai-widget-chip');
+    const formEl = document.getElementById('ai-widget-form');
+    const text = document.getElementById('ai-widget-text');
+    if (!widget || !trigger || !panel) return;
+
+    const responses = {
+      salaris: 'Een sociotherapeut bij MK Flex verdient gemiddeld €22-€28 per uur, afhankelijk van ervaring en specialisme. Forensische zorg en TBS-context zitten aan de bovenkant. Vakantie-uren en pensioenopbouw tellen we apart.',
+      match: 'Voor de meeste vacatures hebben we binnen 3-7 dagen een eerste shortlist klaar. Voor specialistische rollen (forensische GGZ, autisme-experts) kan het 2-3 weken duren. Je krijgt updates onderweg, niet pas als we klaar zijn.',
+      specialisaties: 'GGZ (psychiatrie, sociotherapie), gehandicaptenzorg, jeugdzorg, verslavingszorg, ouderenzorg en onderwijs. Plus beveiligings- en ondersteuningspersoneel via ons zusterlabel De Zorgsupport.',
+      nen4400: 'NEN-4400-1 is een Nederlandse norm die garandeert dat ons uitzendbureau zijn administratie, fiscale afdrachten en personeelsdossiers op orde heeft. Het is jaarlijks gecontroleerd door een onafhankelijke instantie en verplicht voor bonafide uitzendbureaus.',
+      contact: 'Direct iemand spreken? Bel 085 — 018 50 81, mail info@mkflex.nl, of vul het contactformulier hieronder in. We reageren binnen 24 uur.',
+      _default: 'Goede vraag — daar heb ik niet direct een antwoord op klaar. Vul even het contactformulier in (klik op "Contact" boven), dan zorgen we dat iemand met de juiste kennis terugbelt.'
+    };
+
+    const wait = (ms) => new Promise(r => setTimeout(r, ms));
+
+    function addMessage(role, content) {
+      const div = document.createElement('div');
+      div.className = 'ai-widget-message ai-widget-message-' + role;
+      div.textContent = content;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function addTyping() {
+      const div = document.createElement('div');
+      div.className = 'ai-widget-message ai-widget-message-bot ai-widget-typing';
+      div.innerHTML = '<span></span><span></span><span></span>';
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+      return div;
+    }
+
+    function classify(input) {
+      const s = input.toLowerCase();
+      if (/(salaris|verdien|uurloon|tarief|euro|loon|verdiens)/.test(s)) return 'salaris';
+      if (/(match|hoe lang|duurt|wanneer|snelheid|tijd)/.test(s)) return 'match';
+      if (/(specialis|sector|ggz|jeugd|ouder|verslaving|gehandicap|onderwijs)/.test(s)) return 'specialisaties';
+      if (/(nen|keurmerk|certifi|nbbu|sna|erkend)/.test(s)) return 'nen4400';
+      if (/(bel|contact|telefoon|mail|email|spreken|afspraak)/.test(s)) return 'contact';
+      return '_default';
+    }
+
+    async function ask(key, displayQ) {
+      addMessage('user', displayQ);
+      const typing = addTyping();
+      await wait(700 + Math.random() * 500);
+      typing.remove();
+      addMessage('bot', responses[key] || responses._default);
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => ask(chip.dataset.q, chip.textContent));
+    });
+
+    formEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const value = text.value.trim();
+      if (!value) return;
+      text.value = '';
+      const key = classify(value);
+      await ask(key, value);
+    });
+
+    function open() {
+      panel.hidden = false;
+      trigger.style.display = 'none';
+      requestAnimationFrame(() => panel.classList.add('in'));
+      setTimeout(() => text.focus({ preventScroll: true }), 280);
+    }
+
+    function close() {
+      panel.classList.remove('in');
+      setTimeout(() => {
+        panel.hidden = true;
+        trigger.style.display = '';
+      }, 280);
+    }
+
+    trigger.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+
+    // Reveal trigger after some scroll OR after timeout — whichever comes first
+    let shown = false;
+    function showTrigger() {
+      if (shown) return;
+      shown = true;
+      widget.hidden = false;
+      requestAnimationFrame(() => widget.classList.add('in'));
+    }
+    const onScroll = () => {
+      if (window.scrollY > 600) {
+        showTrigger();
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    setTimeout(showTrigger, 6000);
+
+    // ESC to close
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) close();
+    });
+  })();
+
+  /* ----------------------------------------------------
+     CONTACT FORM — role-routed (werkgever vs werknemer)
+     ---------------------------------------------------- */
+  (function setupContactForm() {
+    const choice = document.getElementById('contact-choice');
+    const form = document.getElementById('contact-form');
+    const formTitle = document.getElementById('contact-form-title');
+    const fields = document.getElementById('contact-form-fields');
+    const back = document.getElementById('contact-form-back');
+    const success = document.getElementById('contact-success');
+    const successMsg = document.getElementById('contact-success-msg');
+    const successReset = document.getElementById('contact-success-reset');
+    if (!choice || !form) return;
+
+    const fieldSets = {
+      werkgever: {
+        title: 'Vertel ons wat voor personeel je zoekt.',
+        successMsg: 'We bellen binnen 24 uur om je vraag door te nemen.',
+        fields: [
+          { row: [
+            { name: 'naam', label: 'Naam', input: 'text', required: true },
+            { name: 'organisatie', label: 'Organisatie', input: 'text', required: true }
+          ]},
+          { row: [
+            { name: 'email', label: 'E-mail', input: 'email', required: true },
+            { name: 'telefoon', label: 'Telefoon', input: 'tel' }
+          ]},
+          { name: 'specialisme', label: 'Welk specialisme zoek je?', input: 'select', options: [
+            'Maakt niet uit', 'GGZ', 'Gehandicaptenzorg', 'Jeugdzorg', 'Verslavingszorg', 'Ouderenzorg', 'Onderwijs', 'Beveiliging'
+          ]},
+          { name: 'bericht', label: 'Korte toelichting', input: 'textarea', required: true,
+            placeholder: 'Bijv. aantal medewerkers, gewenste startdatum, bijzonderheden.' }
+        ]
+      },
+      werknemer: {
+        title: 'Vertel ons over jezelf.',
+        successMsg: 'Een recruiter neemt binnen 24 uur contact op om door te praten.',
+        fields: [
+          { name: 'naam', label: 'Naam', input: 'text', required: true },
+          { row: [
+            { name: 'email', label: 'E-mail', input: 'email', required: true },
+            { name: 'telefoon', label: 'Telefoon', input: 'tel' }
+          ]},
+          { name: 'specialisme', label: 'Wat is je specialisme?', input: 'select', options: [
+            'Sociotherapeut', 'Verpleegkundige', 'Begeleider', 'Verzorgende IG', 'Pedagogisch medewerker', 'Anders'
+          ]},
+          { row: [
+            { name: 'uren', label: 'Beschikbaar uren/week', input: 'number', placeholder: 'Bijv. 24' },
+            { name: 'regio', label: 'Regio', input: 'text', placeholder: 'Bijv. Zutphen' }
+          ]},
+          { name: 'bericht', label: 'Vertel iets over jezelf', input: 'textarea', required: true,
+            placeholder: 'Wat zoek je in je volgende plek?' }
+        ]
+      }
+    };
+
+    function buildField(f) {
+      if (f.row) {
+        const row = document.createElement('div');
+        row.className = 'contact-field-row';
+        f.row.forEach(c => row.appendChild(buildField(c)));
+        return row;
+      }
+      const wrap = document.createElement('div');
+      wrap.className = 'contact-field';
+      const label = document.createElement('label');
+      label.htmlFor = 'cf-' + f.name;
+      label.textContent = f.label;
+      if (f.required) {
+        const req = document.createElement('span');
+        req.className = 'req';
+        req.textContent = '*';
+        label.appendChild(req);
+      }
+      wrap.appendChild(label);
+
+      let el;
+      if (f.input === 'textarea') {
+        el = document.createElement('textarea');
+        el.rows = 4;
+      } else if (f.input === 'select') {
+        el = document.createElement('select');
+        (f.options || []).forEach(opt => {
+          const o = document.createElement('option');
+          o.value = opt;
+          o.textContent = opt;
+          el.appendChild(o);
+        });
+      } else {
+        el = document.createElement('input');
+        el.type = f.input;
+      }
+      el.id = 'cf-' + f.name;
+      el.name = f.name;
+      if (f.placeholder) el.placeholder = f.placeholder;
+      if (f.required) el.required = true;
+      wrap.appendChild(el);
+      return wrap;
+    }
+
+    function showForm(role) {
+      const set = fieldSets[role];
+      if (!set) return;
+      formTitle.textContent = set.title;
+      fields.innerHTML = '';
+      set.fields.forEach(f => fields.appendChild(buildField(f)));
+      form.dataset.role = role;
+      form.dataset.successMsg = set.successMsg;
+      choice.hidden = true;
+      success.hidden = true;
+      form.hidden = false;
+      // Focus first field for keyboard users
+      const firstInput = form.querySelector('input, select, textarea');
+      if (firstInput) firstInput.focus({ preventScroll: true });
+    }
+
+    function showChoice() {
+      form.hidden = true;
+      success.hidden = true;
+      choice.hidden = false;
+    }
+
+    function showSuccess() {
+      successMsg.textContent = form.dataset.successMsg || 'We nemen binnen 24 uur contact met je op.';
+      form.hidden = true;
+      success.hidden = false;
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    choice.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-role]');
+      if (!card) return;
+      showForm(card.dataset.role);
+    });
+    back.addEventListener('click', showChoice);
+    successReset.addEventListener('click', showChoice);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      // Demo: skip actual submission, just show success
+      showSuccess();
+    });
+  })();
+
+  // Employee of the month — Rintje, with a graceful letter fallback
+  // if the photo somehow fails to load.
+  (function () {
+    const photo = document.querySelector('.employee-photo');
+    if (!photo) return;
+    const handleFail = () => {
+      if (!photo.parentNode) return;
+      const initial = (photo.alt || 'R').charAt(0).toUpperCase();
+      const div = document.createElement('div');
+      div.className = photo.className + ' employee-photo-fallback';
+      div.textContent = initial;
+      photo.replaceWith(div);
+    };
+    if (photo.complete && photo.naturalWidth === 0) handleFail();
+    else photo.addEventListener('error', handleFail, { once: true });
+  })();
+
+  // Banner video — kick playback (some browsers need an explicit play()
+  // call after metadata loads, even with autoplay+muted+playsinline).
+  const bannerVideo = document.querySelector('.banner-video');
+  if (bannerVideo) {
+    const tryPlay = () => {
+      const p = bannerVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+    if (bannerVideo.readyState >= 2) tryPlay();
+    else bannerVideo.addEventListener('loadeddata', tryPlay, { once: true });
+  }
+
+  /* ----------------------------------------------------
+     LIVE AI MATCH DEMO
+     ---------------------------------------------------- */
+  (function setupDemo() {
+    const input = document.getElementById('demo-input');
+    const submit = document.getElementById('demo-submit');
+    const status = document.getElementById('demo-status');
+    const statusText = document.getElementById('demo-status-text');
+    const results = document.getElementById('demo-results');
+    if (!input || !submit) return;
+
+    const candidates = [
+      {
+        name: 'Eline van Dijk',
+        spec: 'Sociotherapeut · 8 jaar ervaring',
+        score: '94%',
+        avatar: 'assets/people/candidate-eline.jpg',
+        reasons: [
+          'Werkte 5 jaar in een forensisch FACT-team',
+          'Beschikbaar 24–32 uur, woont 18 km van Apeldoorn',
+          'Sterke ervaring met de-escalatie en CGT-protocollen'
+        ]
+      },
+      {
+        name: 'Naima Karim',
+        spec: 'Sociotherapeut · 6 jaar ervaring',
+        score: '87%',
+        avatar: 'assets/people/candidate-naima.jpg',
+        reasons: [
+          '4 jaar in forensische zorg, specialisatie verslaving',
+          'Recent BIG-geregistreerd, NEN4400 compliant',
+          'Beschikbaar vanaf volgende maand · regio Apeldoorn–Deventer'
+        ]
+      },
+      {
+        name: 'Bram Hofstee',
+        spec: 'GGZ-verpleegkundige · 12 jaar',
+        score: '81%',
+        avatar: 'assets/people/candidate-bram.jpg',
+        reasons: [
+          '12 jaar ervaring waarvan 6 in TBS-context',
+          'Beschikbaar voor langere uitzending',
+          'Sterk in multidisciplinair samenwerken'
+        ]
+      }
+    ];
+
+    const messages = [
+      'AI scant 487 kandidaten in onze flexpool…',
+      'Vergelijkt op vakgebied, ervaring en locatie…',
+      'Weegt soft skills en team-fit…',
+      'Drie matches gevonden.'
+    ];
+
+    const wait = (ms) => new Promise(r => setTimeout(r, ms));
+
+    let busy = false;
+    submit.addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
+      submit.disabled = true;
+
+      results.innerHTML = '';
+      results.hidden = true;
+      status.hidden = false;
+
+      for (let i = 0; i < messages.length; i++) {
+        statusText.textContent = messages[i];
+        await wait(800);
+      }
+      await wait(200);
+      status.hidden = true;
+
+      results.hidden = false;
+      candidates.forEach((c, i) => {
+        const card = document.createElement('article');
+        card.className = 'demo-candidate';
+        card.innerHTML =
+          '<div class="demo-candidate-head">' +
+            '<img src="' + c.avatar + '" class="demo-avatar" alt="">' +
+            '<div class="demo-candidate-meta">' +
+              '<div class="demo-name">' + c.name + '</div>' +
+              '<div class="demo-spec">' + c.spec + '</div>' +
+            '</div>' +
+            '<div class="demo-score">' + c.score + '</div>' +
+          '</div>' +
+          '<ul class="demo-reasoning">' +
+            c.reasons.map(r => '<li>' + r + '</li>').join('') +
+          '</ul>';
+        results.appendChild(card);
+        setTimeout(() => card.classList.add('in'), 60 + i * 200);
+      });
+
+      submit.disabled = false;
+      busy = false;
+    });
+  })();
+
+})();
+</script>
+
+</body>
+</html>
